@@ -1,0 +1,835 @@
+-- ╔══════════════════════════════════════╗
+-- ║ FREE EMOTE GUI v4.3 (Delta Optimized + MP3 Custom) ║
+-- ║ ⭐ Favorite + Auto Stop + MUZICĂ CUSTOM MP3 ║
+-- ║ 🔇 Global Music OFF/ON + Stop la mișcare ║
+-- ║ ⚙️ Settings Panel cu Volume Slider (0-500%) ║
+-- ╚══════════════════════════════════════╝
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local HttpService = game:GetService("HttpService")
+local LocalPlayer = Players.LocalPlayer
+
+-- ══════════════════════════════
+-- ADAUGĂ EMOTE-URI + MUZICĂ AICI
+-- ══════════════════════════════
+local EMOTES = {
+	{ name = "", id = "" },
+	{ name = "cute bossy sassy girl idle pose", id = "128774110487597", music = "" },
+	{ name = "Toot it up - big boogie", id = "115407009642856", music = "" },
+	{ name = "Buss It!", id = "120776409308316", music = "118705720441463" },
+	{ name = "Cry For Me [TREND]", id = "86448523795104", music = "93747588940957" },
+
+	{ name = "Cute Sit", id = "97459465855185", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/cute_sitb/main/cute_sit.mp3", 
+		musicFile = "cute_sit.mp3" },
+
+	{ name = "Make You Mine", id = "78063069360906", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/make-_you_mine/main/make%20_you_mine.mp3", 
+		musicFile = "make _you_mine.mp3" },
+
+	{ name = "CRY FOR ME (WA WA WA)", id = "114615621716473", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Cry-For-Me-WA-WA-WA/main/Cry-For-Me-WA-WA-WA.mp3", 
+		musicFile = "Cry-For-Me-WA-WA-WA.mp3" },
+
+	{ name = "Ya Ya Ying Dance", id = "97239838864055",
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/ya-ya-ying/main/ya-ya-ying.mp3", 
+		musicFile = "ya-ya-ying.mp3" },
+
+	{ name = "Denji Dance", id = "139062443836718", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Denji_Dance/main/Denji_Dance.mp3", 
+		musicFile = "Denji_Dance.mp3" },
+
+	{ name = "hype dance", id = "129200076968240", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/hype_dance/main/hype_dance.mp3", 
+		musicFile = "hype_dance.mp3" },
+
+	{ name = "Nya San", id = "106516971471692", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Nya_San/main/Nya_San.mp3", 
+		musicFile = "Nya_San.mp3" },
+
+	{ name = "Cute Bounce Hip Shake Dance", id = "108627844086274", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Cute-Bounce-Hip-Shake-Dance/main/Cute%20Bounce%20Hip%20Shake%20Dance.mp3", 
+		musicFile = "Cute Bounce Hip Shake Dance.mp3" },
+
+	{ name = "Number groove", id = "77702968006426",
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Number-Groove/main/Number%20Groove.mp3", 
+		musicFile = "Number Groove.mp3" },
+
+	{ name = "Cute Bouncy Hip Shake", id = "123255310452732", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Cute-Bouncy-Hip-Shake/main/Cute%20Bouncy%20Hip%20Shake.mp3", 
+		musicFile = "Cute Bouncy Hip Shake.mp3" },
+
+	{ name = "Bang Bang Bang Chainsaw man", id = "104232375639614", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/Bang-Bang-Bang-Chainsaw-man/main/Bang%20Bang%20Bang%20Chainsaw%20man%20.mp3", 
+		musicFile = "Bang Bang Bang Chainsaw man .mp3" },
+
+	{ name = "HAKKEN", id = "83235683830231", 
+		musicUrl = "https://raw.githubusercontent.com/marianpubg96-hue/HAKKIN/main/HAKKIN.mp3", 
+		musicFile = "HAKKIN.mp3" },
+
+	{ name = "", id = "", 
+		musicUrl = "", 
+		musicFile = "" },
+
+	{ name = "", id = "", 
+		musicUrl = "", 
+		musicFile = "" },
+
+	{ name = "Missed and needy", id = "136785454587944", music = "" },
+	{ name = "Needy Bouncy Circle Shake Dance", id = "105279958568825", music = "" },
+	{ name = "feelin myself sway", id = "77780134372141", music = "" },
+	{ name = "Belly Dance", id = "96100759913198", music = "" },
+	{ name = "Cut Water Summer Emote", id = "81507675082781", music = "" },
+	{ name = "My Heart My Mind My Body Pt 2", id = "114234282508438", music = "" },
+	{ name = "JERSEY JOE", id = "114498387329547", music = "" },
+	{ name = "Cat Sit", id = "80200921684674", music = "" },
+	{ name = "cat Pose sus✌️", id = "91827118225107", music = "" },
+	{ name = "Cat washing itself", id = "71478900564185", music = "" },
+	{ name = "JiggyLeanBack", id = "10714010337", music = "" },
+	{ name = "RightFootLeftStomp", id = "4049037604", music = "" },
+	{ name = "Robot", id = "10714372526", music = "" },
+	{ name = "SkiptyWiptyDoo", id = "10714076981", music = "" },
+	{ name = "Breakdance", id = "10214311282", music = "" },
+	{ name = "Zesty", id = "11444443576", music = "" },
+	{ name = "Spinny", id = "10713981723", music = "" },
+	{ name = "Jerk", id = "4555782893", music = "" },
+	{ name = "ClapSpread", id = "4555808220", music = "" },
+	{ name = "Robot 2", id = "10714392151", music = "" },
+	{ name = "TheFeels", id = "12874447851", music = "" },
+	{ name = "NasXCountry", id = "5915712534", music = "" },
+	{ name = "UdzalSummon", id = "10714177846", music = "" },
+	{ name = "Hype", id = "10714369624", music = "" },
+	{ name = "Monkey", id = "10714388352", music = "" },
+}
+
+-- ══════════════════════════════
+-- VARIABILE
+-- ══════════════════════════════
+local currentTrack = nil
+local currentMusic = nil
+local lastMusicId = nil
+local musicEnabled = true
+local musicVolume = 1.0
+local isDancing = false
+local isMinimized = false
+local favorites = {}
+local activeTab = "all"
+local movementConnection = nil
+local saveFile = "FreeEmotes_Favorites.json"
+
+-- ====================== FOLDER PENTRU MUZICĂ ======================
+local MUSIC_FOLDER = "FreeEmotesMusic"
+if not isfolder(MUSIC_FOLDER) then
+	makefolder(MUSIC_FOLDER)
+	print(" : " .. MUSIC_FOLDER)
+end
+-- ================================================================
+
+local function saveFavorites()
+	pcall(function()
+		local jsonData = HttpService:JSONEncode(favorites)
+		writefile(saveFile, jsonData)
+		print("✅ Favorites SAVED!")
+	end)
+end
+
+local function loadFavorites()
+	pcall(function()
+		if isfile(saveFile) then
+			local content = readfile(saveFile)
+			local decoded = HttpService:JSONDecode(content)
+			if type(decoded) == "table" then
+				favorites = decoded
+				print("✅ [Delta] " .. tostring(#favorites) .. " favorite!")
+			end
+		end
+	end)
+end
+loadFavorites()
+
+local function getHumanoid()
+	local char = LocalPlayer.Character
+	return char and char:FindFirstChildWhichIsA("Humanoid")
+end
+
+local function stopDance()
+	if isDancing and currentTrack then
+		currentTrack:Stop(0.3)
+		currentTrack = nil
+		isDancing = false
+	end
+end
+
+local function stopMusic()
+	if currentMusic then
+		currentMusic:Stop()
+		currentMusic:Destroy()
+		currentMusic = nil
+	end
+end
+
+-- ====================== MP3 CUSTOM (cu folder) ======================
+local function downloadMusicIfNeeded(musicFile, musicUrl)
+	if not musicUrl or musicUrl == "" then return nil end
+
+	local fullPath = MUSIC_FOLDER .. "/" .. musicFile
+
+	if isfile(fullPath) then
+		print("✅ [Delta] The music already exists: " .. fullPath)
+		return fullPath
+	end
+
+	print("📥 [Delta] Download music...: " .. musicFile .. " → " .. fullPath)
+
+	local success, data = pcall(function()
+		return game:HttpGet(musicUrl, true)
+	end)
+
+	if success and data and #data > 5000 then
+		writefile(fullPath, data)
+		print("✅ [Delta] Music saved successfully: " .. fullPath)
+		return fullPath
+	else
+		warn("❌ [Delta] Download error MP3!")
+		if success then
+			warn("   Dimensiune primită: " .. tostring(#(data or "")) .. " bytes (prea mic!)")
+		else
+			warn("   HttpGet error: " .. tostring(data))
+		end
+		return nil
+	end
+end
+
+local function playMusic(emote)
+	stopMusic()
+
+	local char = LocalPlayer.Character
+	if not char then return end
+	local head = char:FindFirstChild("Head")
+	if not head then return end
+
+	local sound = Instance.new("Sound")
+	sound.Looped = true
+	sound.Volume = musicVolume
+	sound.Parent = head
+
+	if emote.musicUrl and emote.musicUrl ~= "" then
+		local musicFile = emote.musicFile or ("emote_music_" .. emote.id .. ".mp3")
+		local filePath = downloadMusicIfNeeded(musicFile, emote.musicUrl)
+
+		if filePath then
+			sound.SoundId = getcustomasset(filePath)
+			print(": " .. filePath)
+		else
+			warn("❌ " .. emote.name)
+			return
+		end
+	elseif emote.music and emote.music ~= "" then
+		sound.SoundId = "rbxassetid://" .. emote.music
+	else
+		return
+	end
+
+	currentMusic = sound
+	lastMusicId = emote.musicUrl or emote.music
+	sound:Play()
+end
+-- =======================================================
+
+local function setupAutoStop()
+	if movementConnection then movementConnection:Disconnect() end
+	local char = LocalPlayer.Character
+	if not char then return end
+	local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+	if not humanoid then return end
+	movementConnection = humanoid.Running:Connect(function(speed)
+		if speed > 0.5 then
+			if isDancing then stopDance() end
+			if currentMusic then stopMusic() end
+		end
+	end)
+end
+
+LocalPlayer.CharacterAdded:Connect(setupAutoStop)
+if LocalPlayer.Character then task.spawn(setupAutoStop) end
+
+local function playEmote(emote)
+	stopDance()
+	stopMusic()
+	local humanoid = getHumanoid()
+	if not humanoid then return end
+
+	local anim = Instance.new("Animation")
+	anim.AnimationId = "rbxassetid://" .. emote.id
+	currentTrack = humanoid:LoadAnimation(anim)
+	currentTrack.Looped = true
+	currentTrack:Play()
+	isDancing = true
+
+	if musicEnabled then
+		playMusic(emote)
+	end
+end
+
+-- ══════════════════════════════
+-- GUI (INTEGRAL)
+-- ══════════════════════════════
+if game.CoreGui:FindFirstChild("EmoteGui") then
+	game.CoreGui.EmoteGui:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "EmoteGui"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+
+local PANEL_W, PANEL_H = 280, 430
+
+-- Float button
+local FloatBtn = Instance.new("TextButton")
+FloatBtn.Name = "FloatBtn"
+FloatBtn.Parent = ScreenGui
+FloatBtn.Size = UDim2.new(0, 48, 0, 48)
+FloatBtn.Position = UDim2.new(0, 10, 0.5, -24)
+FloatBtn.BackgroundColor3 = Color3.fromRGB(75, 55, 130)
+FloatBtn.Text = "👑"
+FloatBtn.TextSize = 24
+FloatBtn.Font = Enum.Font.GothamBold
+FloatBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+FloatBtn.AutoButtonColor = false
+FloatBtn.Visible = false
+FloatBtn.ZIndex = 10
+Instance.new("UICorner", FloatBtn).CornerRadius = UDim.new(1, 0)
+
+-- Panel principal
+local Panel = Instance.new("Frame")
+Panel.Name = "Panel"
+Panel.Parent = ScreenGui
+Panel.Size = UDim2.new(0, PANEL_W, 0, PANEL_H)
+Panel.Position = UDim2.new(0.5, -PANEL_W/2, 0.5, -PANEL_H/2)
+Panel.BackgroundColor3 = Color3.fromRGB(18, 18, 24)
+Panel.BackgroundTransparency = 0.05
+Panel.ZIndex = 2
+Panel.ClipsDescendants = true
+Instance.new("UICorner", Panel).CornerRadius = UDim.new(0, 14)
+
+-- Header
+local Header = Instance.new("Frame")
+Header.Name = "Header"
+Header.Parent = Panel
+Header.Size = UDim2.new(1, 0, 0, 40)
+Header.BackgroundColor3 = Color3.fromRGB(28, 26, 40)
+Header.ZIndex = 3
+Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 14)
+
+local TitleLbl = Instance.new("TextLabel", Header)
+TitleLbl.Size = UDim2.new(1, -200, 1, 0)
+TitleLbl.Position = UDim2.new(0, 10, 0, 0)
+TitleLbl.BackgroundTransparency = 1
+TitleLbl.Font = Enum.Font.GothamBold
+TitleLbl.Text = "🕺 Free Emotes Beta⚠️"
+TitleLbl.TextColor3 = Color3.fromRGB(220, 220, 240)
+TitleLbl.TextSize = 12
+TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
+TitleLbl.ZIndex = 4
+
+local MinBtn = Instance.new("TextButton", Header)
+MinBtn.Size = UDim2.new(0, 30, 0, 30)
+MinBtn.Position = UDim2.new(1, -72, 0.5, -15)
+MinBtn.BackgroundColor3 = Color3.fromRGB(55, 52, 78)
+MinBtn.Text = "−"
+MinBtn.TextSize = 20
+MinBtn.Font = Enum.Font.GothamBold
+MinBtn.TextColor3 = Color3.fromRGB(200, 200, 220)
+MinBtn.AutoButtonColor = false
+MinBtn.ZIndex = 5
+Instance.new("UICorner", MinBtn).CornerRadius = UDim.new(0, 6)
+
+local CloseBtn = Instance.new("TextButton", Header)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -38, 0.5, -15)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(170, 40, 40)
+CloseBtn.Text = "×"
+CloseBtn.TextSize = 22
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.AutoButtonColor = false
+CloseBtn.ZIndex = 5
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 6)
+
+local StopMusicBtn = Instance.new("TextButton", Header)
+StopMusicBtn.Size = UDim2.new(0, 30, 0, 30)
+StopMusicBtn.Position = UDim2.new(1, -140, 0.5, -15)
+StopMusicBtn.BackgroundColor3 = Color3.fromRGB(170, 40, 40)
+StopMusicBtn.Text = "🔇"
+StopMusicBtn.TextSize = 18
+StopMusicBtn.Font = Enum.Font.GothamBold
+StopMusicBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+StopMusicBtn.AutoButtonColor = false
+StopMusicBtn.ZIndex = 5
+Instance.new("UICorner", StopMusicBtn).CornerRadius = UDim.new(0, 6)
+
+local RestartMusicBtn = Instance.new("TextButton", Header)
+RestartMusicBtn.Size = UDim2.new(0, 30, 0, 30)
+RestartMusicBtn.Position = UDim2.new(1, -106, 0.5, -15)
+RestartMusicBtn.BackgroundColor3 = Color3.fromRGB(40, 140, 40)
+RestartMusicBtn.Text = "▶️"
+RestartMusicBtn.TextSize = 18
+RestartMusicBtn.Font = Enum.Font.GothamBold
+RestartMusicBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+RestartMusicBtn.AutoButtonColor = false
+RestartMusicBtn.ZIndex = 5
+Instance.new("UICorner", RestartMusicBtn).CornerRadius = UDim.new(0, 6)
+
+-- Tab Bar
+local TabBar = Instance.new("Frame", Panel)
+TabBar.Size = UDim2.new(1, -16, 0, 30)
+TabBar.Position = UDim2.new(0, 8, 0, 44)
+TabBar.BackgroundColor3 = Color3.fromRGB(28, 26, 40)
+TabBar.ZIndex = 3
+Instance.new("UICorner", TabBar).CornerRadius = UDim.new(0, 8)
+
+local TabAll = Instance.new("TextButton", TabBar)
+TabAll.Size = UDim2.new(0.333, -3, 1, -4)
+TabAll.Position = UDim2.new(0, 2, 0, 2)
+TabAll.BackgroundColor3 = Color3.fromRGB(75, 55, 130)
+TabAll.Text = "📋 All"
+TabAll.TextColor3 = Color3.fromRGB(255, 255, 255)
+TabAll.TextSize = 11
+TabAll.Font = Enum.Font.GothamBold
+TabAll.AutoButtonColor = false
+TabAll.ZIndex = 4
+Instance.new("UICorner", TabAll).CornerRadius = UDim.new(0, 6)
+
+local TabFav = Instance.new("TextButton", TabBar)
+TabFav.Size = UDim2.new(0.333, -3, 1, -4)
+TabFav.Position = UDim2.new(0.333, 1, 0, 2)
+TabFav.BackgroundColor3 = Color3.fromRGB(40, 38, 54)
+TabFav.Text = "⭐ Favorites"
+TabFav.TextColor3 = Color3.fromRGB(160, 160, 180)
+TabFav.TextSize = 11
+TabFav.Font = Enum.Font.GothamBold
+TabFav.AutoButtonColor = false
+TabFav.ZIndex = 4
+Instance.new("UICorner", TabFav).CornerRadius = UDim.new(0, 6)
+
+local TabSettings = Instance.new("TextButton", TabBar)
+TabSettings.Size = UDim2.new(0.333, -3, 1, -4)
+TabSettings.Position = UDim2.new(0.666, 1, 0, 2)
+TabSettings.BackgroundColor3 = Color3.fromRGB(40, 38, 54)
+TabSettings.Text = "⚙️ Settings"
+TabSettings.TextColor3 = Color3.fromRGB(160, 160, 180)
+TabSettings.TextSize = 11
+TabSettings.Font = Enum.Font.GothamBold
+TabSettings.AutoButtonColor = false
+TabSettings.ZIndex = 4
+Instance.new("UICorner", TabSettings).CornerRadius = UDim.new(0, 6)
+
+-- Search Bar
+local SearchBar = Instance.new("TextBox", Panel)
+SearchBar.Size = UDim2.new(1, -16, 0, 30)
+SearchBar.Position = UDim2.new(0, 8, 0, 80)
+SearchBar.BackgroundColor3 = Color3.fromRGB(32, 32, 46)
+SearchBar.Text = ""
+SearchBar.PlaceholderText = "name emotes or id emotes"
+SearchBar.PlaceholderColor3 = Color3.fromRGB(100, 100, 120)
+SearchBar.TextColor3 = Color3.fromRGB(220, 220, 230)
+SearchBar.TextSize = 12
+SearchBar.Font = Enum.Font.Gotham
+SearchBar.ClearTextOnFocus = false
+SearchBar.ZIndex = 3
+Instance.new("UICorner", SearchBar).CornerRadius = UDim.new(0, 8)
+Instance.new("UIPadding", SearchBar).PaddingLeft = UDim.new(0, 8)
+
+-- Scroll Frame
+local ScrollFrame = Instance.new("ScrollingFrame", Panel)
+ScrollFrame.Position = UDim2.new(0, 8, 0, 116)
+ScrollFrame.Size = UDim2.new(1, -16, 1, -124)
+ScrollFrame.BackgroundTransparency = 1
+ScrollFrame.ScrollBarThickness = 3
+ScrollFrame.ScrollBarImageColor3 = Color3.fromRGB(90, 90, 130)
+ScrollFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+ScrollFrame.ZIndex = 3
+local Grid = Instance.new("UIGridLayout", ScrollFrame)
+Grid.SortOrder = Enum.SortOrder.LayoutOrder
+Grid.CellSize = UDim2.new(0, 78, 0, 68)
+Grid.CellPadding = UDim2.new(0, 6, 0, 6)
+Instance.new("UIPadding", ScrollFrame).PaddingTop = UDim.new(0, 4)
+
+-- Settings Panel
+local SettingsPanel = Instance.new("Frame", Panel)
+SettingsPanel.Position = UDim2.new(0, 8, 0, 116)
+SettingsPanel.Size = UDim2.new(1, -16, 1, -124)
+SettingsPanel.BackgroundTransparency = 1
+SettingsPanel.ZIndex = 3
+SettingsPanel.Visible = false
+
+local SettingsTitle = Instance.new("TextLabel", SettingsPanel)
+SettingsTitle.Size = UDim2.new(1, 0, 0, 30)
+SettingsTitle.Position = UDim2.new(0, 0, 0, 10)
+SettingsTitle.BackgroundTransparency = 1
+SettingsTitle.Font = Enum.Font.GothamBold
+SettingsTitle.Text = "⚙️ Setări Muzică"
+SettingsTitle.TextColor3 = Color3.fromRGB(220, 220, 240)
+SettingsTitle.TextSize = 14
+SettingsTitle.ZIndex = 4
+
+local Sep1 = Instance.new("Frame", SettingsPanel)
+Sep1.Size = UDim2.new(1, 0, 0, 2)
+Sep1.Position = UDim2.new(0, 0, 0, 46)
+Sep1.BackgroundColor3 = Color3.fromRGB(60, 58, 80)
+Sep1.BorderSizePixel = 0
+Sep1.ZIndex = 4
+
+local VolLabel = Instance.new("TextLabel", SettingsPanel)
+VolLabel.Size = UDim2.new(1, 0, 0, 24)
+VolLabel.Position = UDim2.new(0, 0, 0, 58)
+VolLabel.BackgroundTransparency = 1
+VolLabel.Font = Enum.Font.GothamBold
+VolLabel.Text = "🎵 Volum Muzică"
+VolLabel.TextColor3 = Color3.fromRGB(200, 200, 220)
+VolLabel.TextSize = 12
+VolLabel.TextXAlignment = Enum.TextXAlignment.Left
+VolLabel.ZIndex = 4
+
+local VolValue = Instance.new("TextLabel", SettingsPanel)
+VolValue.Size = UDim2.new(0, 50, 0, 24)
+VolValue.Position = UDim2.new(1, -52, 0, 58)
+VolValue.BackgroundTransparency = 1
+VolValue.Font = Enum.Font.GothamBold
+VolValue.Text = math.floor(musicVolume * 100) .. "%"
+VolValue.TextColor3 = Color3.fromRGB(150, 120, 240)
+VolValue.TextSize = 12
+VolValue.TextXAlignment = Enum.TextXAlignment.Right
+VolValue.ZIndex = 4
+
+local SliderTrack = Instance.new("Frame", SettingsPanel)
+SliderTrack.Size = UDim2.new(1, 0, 0, 10)
+SliderTrack.Position = UDim2.new(0, 0, 0, 90)
+SliderTrack.BackgroundColor3 = Color3.fromRGB(40, 38, 60)
+SliderTrack.BorderSizePixel = 0
+SliderTrack.ZIndex = 4
+Instance.new("UICorner", SliderTrack).CornerRadius = UDim.new(1, 0)
+
+local SliderFill = Instance.new("Frame", SliderTrack)
+SliderFill.Size = UDim2.new(musicVolume / 5, 0, 1, 0)
+SliderFill.BackgroundColor3 = Color3.fromRGB(120, 80, 220)
+SliderFill.BorderSizePixel = 0
+SliderFill.ZIndex = 5
+Instance.new("UICorner", SliderFill).CornerRadius = UDim.new(1, 0)
+
+local SliderKnob = Instance.new("Frame", SliderTrack)
+SliderKnob.Size = UDim2.new(0, 18, 0, 18)
+SliderKnob.AnchorPoint = Vector2.new(0.5, 0.5)
+SliderKnob.Position = UDim2.new(musicVolume / 5, 0, 0.5, 0)
+SliderKnob.BackgroundColor3 = Color3.fromRGB(200, 170, 255)
+SliderKnob.BorderSizePixel = 0
+SliderKnob.ZIndex = 6
+Instance.new("UICorner", SliderKnob).CornerRadius = UDim.new(1, 0)
+
+local VolMin = Instance.new("TextLabel", SettingsPanel)
+VolMin.Size = UDim2.new(0, 30, 0, 16)
+VolMin.Position = UDim2.new(0, 0, 0, 104)
+VolMin.BackgroundTransparency = 1
+VolMin.Font = Enum.Font.Gotham
+VolMin.Text = "0%"
+VolMin.TextColor3 = Color3.fromRGB(120, 120, 140)
+VolMin.TextSize = 10
+VolMin.TextXAlignment = Enum.TextXAlignment.Left
+VolMin.ZIndex = 4
+
+local VolMax = Instance.new("TextLabel", SettingsPanel)
+VolMax.Size = UDim2.new(0, 40, 0, 16)
+VolMax.Position = UDim2.new(1, -42, 0, 104)
+VolMax.BackgroundTransparency = 1
+VolMax.Font = Enum.Font.Gotham
+VolMax.Text = "500%"
+VolMax.TextColor3 = Color3.fromRGB(120, 120, 140)
+VolMax.TextSize = 10
+VolMax.TextXAlignment = Enum.TextXAlignment.Right
+VolMax.ZIndex = 4
+
+local Sep2 = Instance.new("Frame", SettingsPanel)
+Sep2.Size = UDim2.new(1, 0, 0, 2)
+Sep2.Position = UDim2.new(0, 0, 0, 126)
+Sep2.BackgroundColor3 = Color3.fromRGB(60, 58, 80)
+Sep2.BorderSizePixel = 0
+Sep2.ZIndex = 4
+
+-- Slider Logic
+local sliderDragging = false
+local function updateSlider(pct)
+	pct = math.clamp(pct, 0, 1)
+	musicVolume = pct * 5
+	SliderFill.Size = UDim2.new(pct, 0, 1, 0)
+	SliderKnob.Position = UDim2.new(pct, 0, 0.5, 0)
+	VolValue.Text = math.floor(musicVolume * 100) .. "%"
+	if currentMusic then currentMusic.Volume = musicVolume end
+end
+
+SliderTrack.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		sliderDragging = true
+		local absPos = SliderTrack.AbsolutePosition.X
+		local absSize = SliderTrack.AbsoluteSize.X
+		local pct = (input.Position.X - absPos) / absSize
+		updateSlider(pct)
+	end
+end)
+
+SliderKnob.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		sliderDragging = true
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if not sliderDragging then return end
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		local absPos = SliderTrack.AbsolutePosition.X
+		local absSize = SliderTrack.AbsoluteSize.X
+		local pct = (input.Position.X - absPos) / absSize
+		updateSlider(pct)
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		sliderDragging = false
+	end
+end)
+
+-- Info Box
+local InfoBox = Instance.new("Frame", SettingsPanel)
+InfoBox.Size = UDim2.new(1, 0, 0, 60)
+InfoBox.Position = UDim2.new(0, 0, 0, 138)
+InfoBox.BackgroundColor3 = Color3.fromRGB(28, 26, 45)
+InfoBox.BorderSizePixel = 0
+InfoBox.ZIndex = 4
+Instance.new("UICorner", InfoBox).CornerRadius = UDim.new(0, 8)
+
+local InfoText = Instance.new("TextLabel", InfoBox)
+InfoText.Size = UDim2.new(1, -16, 1, -10)
+InfoText.Position = UDim2.new(0, 8, 0, 5)
+InfoText.BackgroundTransparency = 1
+InfoText.Font = Enum.Font.Gotham
+InfoText.Text = "️️️  ℹ️ The volume is automatically applied to all songs, I recommend setting the volume to a maximum of 200%⚠️."
+InfoText.TextColor3 = Color3.fromRGB(140, 140, 165)
+InfoText.TextSize = 10
+InfoText.TextWrapped = true
+InfoText.TextXAlignment = Enum.TextXAlignment.Left
+InfoText.TextYAlignment = Enum.TextYAlignment.Top
+InfoText.ZIndex = 5
+
+-- Emote Buttons
+local emoteButtons = {}
+local function refreshVisibility()
+	local q = SearchBar.Text:lower()
+	for _, e in ipairs(emoteButtons) do
+		local nameOk = (q == "" or e.emote.name:lower():find(q, 1, true))
+		local idOk = (q == "" or e.emote.id:find(q, 1, true))
+		local tabOk = (activeTab == "all") or (favorites[e.emote.id] == true)
+		e.button.Visible = (nameOk or idOk) and tabOk
+	end
+end
+
+local function createEmoteButton(emote)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0, 78, 0, 68)
+	btn.BackgroundColor3 = Color3.fromRGB(38, 36, 54)
+	btn.Text = ""
+	btn.AutoButtonColor = false
+	btn.ZIndex = 4
+	btn.Parent = ScrollFrame
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+
+	local nameLbl = Instance.new("TextLabel", btn)
+	nameLbl.Size = UDim2.new(1, -4, 1, -22)
+	nameLbl.Position = UDim2.new(0, 2, 0, 2)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.Font = Enum.Font.Gotham
+	nameLbl.Text = emote.name
+	nameLbl.TextColor3 = Color3.fromRGB(210, 210, 225)
+	nameLbl.TextSize = 10
+	nameLbl.TextWrapped = true
+	nameLbl.ZIndex = 5
+
+	local favBtn = Instance.new("TextButton", btn)
+	favBtn.Size = UDim2.new(0, 22, 0, 22)
+	favBtn.Position = UDim2.new(1, -24, 1, -24)
+	favBtn.BackgroundColor3 = Color3.fromRGB(28, 26, 40)
+	favBtn.Text = "☆"
+	favBtn.TextSize = 14
+	favBtn.Font = Enum.Font.GothamBold
+	favBtn.TextColor3 = Color3.fromRGB(180, 160, 60)
+	favBtn.AutoButtonColor = false
+	favBtn.ZIndex = 6
+	Instance.new("UICorner", favBtn).CornerRadius = UDim.new(0, 5)
+
+	local function updateFavBtn()
+		if favorites[emote.id] == true then
+			favBtn.Text = "⭐"
+			favBtn.BackgroundColor3 = Color3.fromRGB(70, 60, 20)
+		else
+			favBtn.Text = "☆"
+			favBtn.BackgroundColor3 = Color3.fromRGB(28, 26, 40)
+		end
+	end
+	updateFavBtn()
+
+	favBtn.MouseButton1Click:Connect(function()
+		if favorites[emote.id] == true then favorites[emote.id] = nil else favorites[emote.id] = true end
+		updateFavBtn()
+		refreshVisibility()
+		saveFavorites()
+	end)
+
+	btn.MouseButton1Click:Connect(function()
+		playEmote(emote)
+		btn.BackgroundColor3 = Color3.fromRGB(80, 55, 130)
+		task.delay(0.3, function() btn.BackgroundColor3 = Color3.fromRGB(38, 36, 54) end)
+	end)
+
+	table.insert(emoteButtons, { button = btn, emote = emote })
+end
+
+for _, emote in ipairs(EMOTES) do
+	if emote.name ~= "" then
+		createEmoteButton(emote)
+	end
+end
+
+-- Tab Switching
+local function setTab(tab)
+	activeTab = tab
+	TabAll.BackgroundColor3 = Color3.fromRGB(40, 38, 54)
+	TabAll.TextColor3 = Color3.fromRGB(160, 160, 180)
+	TabFav.BackgroundColor3 = Color3.fromRGB(40, 38, 54)
+	TabFav.TextColor3 = Color3.fromRGB(160, 160, 180)
+	TabSettings.BackgroundColor3 = Color3.fromRGB(40, 38, 54)
+	TabSettings.TextColor3 = Color3.fromRGB(160, 160, 180)
+
+	if tab == "all" then
+		TabAll.BackgroundColor3 = Color3.fromRGB(75, 55, 130)
+		TabAll.TextColor3 = Color3.fromRGB(255, 255, 255)
+		ScrollFrame.Visible = true
+		SearchBar.Visible = true
+		SettingsPanel.Visible = false
+	elseif tab == "fav" then
+		TabFav.BackgroundColor3 = Color3.fromRGB(140, 110, 20)
+		TabFav.TextColor3 = Color3.fromRGB(255, 240, 150)
+		ScrollFrame.Visible = true
+		SearchBar.Visible = true
+		SettingsPanel.Visible = false
+	elseif tab == "settings" then
+		TabSettings.BackgroundColor3 = Color3.fromRGB(60, 90, 60)
+		TabSettings.TextColor3 = Color3.fromRGB(180, 255, 180)
+		ScrollFrame.Visible = false
+		SearchBar.Visible = false
+		SettingsPanel.Visible = true
+	end
+	refreshVisibility()
+end
+
+TabAll.MouseButton1Click:Connect(function() setTab("all") end)
+TabFav.MouseButton1Click:Connect(function() setTab("fav") end)
+TabSettings.MouseButton1Click:Connect(function() setTab("settings") end)
+SearchBar:GetPropertyChangedSignal("Text"):Connect(refreshVisibility)
+
+-- Minimize / Restore / Close
+local function minimize()
+	isMinimized = true
+	Panel.Visible = false
+	FloatBtn.Visible = true
+end
+
+local function restore()
+	isMinimized = false
+	Panel.Visible = true
+	FloatBtn.Visible = false
+end
+
+MinBtn.MouseButton1Click:Connect(minimize)
+FloatBtn.MouseButton1Click:Connect(restore)
+CloseBtn.MouseButton1Click:Connect(function()
+	ScreenGui:Destroy()
+end)
+
+StopMusicBtn.MouseButton1Click:Connect(function()
+	musicEnabled = false
+	stopMusic()
+end)
+
+RestartMusicBtn.MouseButton1Click:Connect(function()
+	musicEnabled = true
+	if lastMusicId then
+		playMusic({musicUrl = lastMusicId})
+		print("▶️ Muzica pornită din nou!")
+	end
+end)
+
+-- DRAG (neschimbat)
+do
+	local dragging = false
+	local dragStart = nil
+	local startPos = nil
+
+	local function onBegan(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = Panel.Position
+		end
+	end
+
+	local function onChanged(input)
+		if not dragging then return end
+		if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then return end
+		local delta = input.Position - dragStart
+		local vp = workspace.CurrentCamera.ViewportSize
+		Panel.Position = UDim2.new(0, math.clamp(startPos.X.Offset + delta.X, 0, vp.X - PANEL_W),
+			0, math.clamp(startPos.Y.Offset + delta.Y, 0, vp.Y - PANEL_H))
+	end
+
+	local function onEnded(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end
+
+	Header.InputBegan:Connect(onBegan)
+	Header.InputChanged:Connect(onChanged)
+	UserInputService.InputChanged:Connect(onChanged)
+	UserInputService.InputEnded:Connect(onEnded)
+end
+
+do
+	local dragging = false
+	local dragStart = nil
+	local startPos = nil
+
+	FloatBtn.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = FloatBtn.Position
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					if (input.Position - dragStart).Magnitude < 10 then restore() end
+					dragging = false
+				end
+			end)
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if not dragging then return end
+		if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then return end
+		local delta = input.Position - dragStart
+		local vp = workspace.CurrentCamera.ViewportSize
+		FloatBtn.Position = UDim2.new(0, math.clamp(startPos.X.Offset + delta.X, 0, vp.X - 52),
+			0, math.clamp(startPos.Y.Offset + delta.Y, 0, vp.Y - 52))
+	end)
+end
